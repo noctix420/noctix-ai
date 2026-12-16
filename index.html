@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOCTIX AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #252525;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#999}
+.status{font-size:11px;color:#aaa}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;border-bottom:1px solid #252525}
+nav button,.action{background:#191919;color:white;border:1px solid #333;padding:11px 15px;border-radius:9px;white-space:nowrap;cursor:pointer}
+nav button.active{background:#eee;color:#111}
+main{max-width:850px;margin:auto;padding:20px}
+h1{font-size:28px}
+.muted{color:#999;font-size:13px;line-height:1.6}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:#141414;border:1px solid #292929;border-radius:14px;padding:17px;margin:13px 0}
+input,textarea{width:100%;background:#090909;border:1px solid #383838;color:white;padding:13px;border-radius:9px;margin:7px 0;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.primary{background:#eee;color:#111;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
+.item{background:#191919;padding:13px;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+.item button{float:right;background:none;color:#aaa;border:0;cursor:pointer}
+.chat{height:300px;overflow-y:auto;background:#111;border:1px solid #292929;border-radius:12px;padding:12px}
+.message{padding:11px;margin:8px 0;border-radius:9px;background:#222;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;color:#666;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="logo">NOCTIX<span> AI</span></div>
+<div class="status">PERSONAL INTELLIGENCE SYSTEM</div>
+</div>
+<div class="status">● LOCAL MODE</div>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('chat',this)">AI Chat</button>
+<button onclick="show('memory',this)">Memory</button>
+<button onclick="show('documents',this)">Documents</button>
+<button onclick="show('search',this)">Search</button>
+<button onclick="show('code',this)">Code Studio</button>
+</nav>
+
+<main>
+
+<section id="home" class="panel active">
+<h1>Welcome, Jisan.</h1>
+<p class="muted">Your personal space. Your memories. Your knowledge.</p>
+<div class="card">
+<h3>Personal Dashboard</h3>
+<p id="stats" class="muted">Loading your information...</p>
+</div>
+<div class="card">
+<h3>Quick Access</h3>
+<button class="primary" onclick="show('memory')">+ Add Memory</button>
+<button class="action" onclick="show('chat')">Open AI Chat</button>
+</div>
+<div class="card">
+<h3>About NOCTIX</h3>
+<p class="muted">A personal knowledge assistant designed to store and organize your information.</p>
+</div>
+</section>
+
+<section id="chat" class="panel">
+<h2>NOCTIX Assistant</h2>
+<p class="muted">Ask questions about information saved in your Memory.</p>
+<div class="chat" id="chatbox">
+<div class="message">Hello Jisan! I can search your saved memories. What would you like to know?</div>
+</div>
+<input id="question" placeholder="Ask NOCTIX something...">
+<button class="primary" onclick="ask()">Send Message</button>
+</section>
+
+<section id="memory" class="panel">
+<h2>Personal Memory</h2>
+<p class="muted">Save information about yourself. It stays in this browser.</p>
+<div class="card">
+<input id="mtitle" placeholder="Memory title">
+<textarea id="mcontent" placeholder="Write your information here..."></textarea>
+<button class="primary" onclick="saveMemory()">Save Memory</button>
+</div>
+<div id="memoryList"></div>
+</section>
+
+<section id="documents" class="panel">
+<h2>My Documents</h2>
+<p class="muted">Save text notes and important information.</p>
+<div class="card">
+<input id="dtitle" placeholder="Document name">
+<textarea id="dcontent" placeholder="Write your document..."></textarea>
+<button class="primary" onclick="saveDocument()">Save Document</button>
+</div>
+<div id="documentList"></div>
+</section>
+
+<section id="search" class="panel">
+<h2>Smart Search</h2>
+<p class="muted">Find information saved in your memories and documents.</p>
+<input id="searchInput" placeholder="Search anything..." oninput="searchData()">
+<div id="searchResults"></div>
+</section>
+
+<section id="code" class="panel">
+<h2>Code Studio</h2>
+<p class="muted">A place to write and save your code snippets.</p>
+<div class="card">
+<input id="codetitle" placeholder="Project name">
+<textarea id="codecontent" placeholder="Write your code here..."></textarea>
+<button class="primary" onclick="saveCode()">Save Code</button>
+</div>
+<div id="codeList"></div>
+</section>
+
+</main>
+
+<footer>NOCTIX AI · PERSONAL KNOWLEDGE SYSTEM · V1.0</footer>
+
+<script>
+const get=(key)=>JSON.parse(localStorage.getItem("noctix_"+key)||"[]");
+const put=(key,data)=>localStorage.setItem("noctix_"+key,JSON.stringify(data));
+
+function show(id,btn){
+document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+if(btn)btn.classList.add("active");
+refresh();
+}
+
+function saveMemory(){
+let title=mtitle.value.trim(),content=mcontent.value.trim();
+if(!title||!content)return alert("Enter title and information.");
+let data=get("memories");
+data.push({id:Date.now(),title,content});
+put("memories",data);
+mtitle.value="";mcontent.value="";
+refresh();
+alert("Memory saved!");
+}
+
+function saveDocument(){
+let title=dtitle.value.trim(),content=dcontent.value.trim();
+if(!title||!content)return alert("Enter document details.");
+let data=get("documents");
+data.push({id:Date.now(),title,content});
+put("documents",data);
+dtitle.value="";dcontent.value="";
+refresh();
+alert("Document saved!");
+}
+
+function saveCode(){
+let title=codetitle.value.trim(),content=codecontent.value.trim();
+if(!title||!content)return alert("Enter project details.");
+let data=get("codes");
+data.push({id:Date.now(),title,content});
+put("codes",data);
+codetitle.value="";codecontent.value="";
+refresh();
+alert("Code saved!");
+}
+
+function removeItem(type,id){
+if(!confirm("Delete this item?"))return;
+put(type,get(type).filter(x=>x.id!==id));
+refresh();
+}
+
+function renderList(id,type){
+document.getElementById(id).innerHTML=get(type).map(x=>
+`<div class="item"><button onclick="removeItem('${type}',${x.id})">Delete</button><b>${escapeHTML(x.title)}</b><p class="muted">${escapeHTML(x.content)}</p></div>`
+).join("")||'<p class="muted">Nothing saved yet.</p>';
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function searchData(){
+let q=searchInput.value.toLowerCase().trim();
+let all=[...get("memories"),...get("documents")];
+let found=all.filter(x=>(x.title+" "+x.content).toLowerCase().includes(q));
+searchResults.innerHTML=q?found.map(x=>`<div class="item"><b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.content)}</p></div>`).join("")||"No results found.": "";
+}
+
+function ask(){
+let q=question.value.trim();
+if(!q)return;
+addMessage("You: "+q);
+question.value="";
+let all=[...get("memories"),...get("documents")];
+let words=q.toLowerCase().split(/\W+/).filter(w=>w.length>2);
+let found=all.filter(x=>{
+let text=(x.title+" "+x.content).toLowerCase();
+return words.some(w=>text.includes(w));
+});
+let answer=found.length?found.map(x=>x.title+": "+x.content).join("\n\n"):"I couldn't find matching information in your saved memories. Please save it first.";
+addMessage("NOCTIX: "+answer);
+}
+
+function addMessage(text){
+let div=document.createElement("div");
+div.className="message";
+div.textContent=text;
+chatbox.appendChild(div);
+chatbox.scrollTop=chatbox.scrollHeight;
+}
+
+function refresh(){
+renderList("memoryList","memories");
+renderList("documentList","documents");
+renderList("codeList","codes");
+stats.textContent=get("memories").length+" memories · "+get("documents").length+" documents · "+get("codes").length+" code projects saved.";
+}
+
+refresh();
+</script>
+</body>
+</html> 
