@@ -1,0 +1,20 @@
+
+{
+  "name": "NOCTIX AI",
+  "short_name": "NOCTIX",
+  "description": "Your Personal AI Assistant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
