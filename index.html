@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,98 +12,36 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <title>NOCTIX AI</title>
-
 <style>
-:root{
- --bg:#080808;--panel:#111;--panel2:#191919;
- --text:#f5f5f5;--muted:#888;--line:#292929;
- --accent:#dedede;--danger:#ff6464;--green:#75d99b;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{
- width:245px;background:#0d0d0d;border-right:1px solid var(--line);
- padding:20px 14px;position:fixed;inset:0 auto 0 0;
- display:flex;flex-direction:column;z-index:10;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px;padding:8px 10px}
-.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:4px;margin-top:6px}
-.nav-title{font-size:10px;color:#666;margin:25px 10px 9px;letter-spacing:2px}
-.nav button{
- display:flex;align-items:center;gap:12px;width:100%;padding:12px;
- border:0;border-radius:9px;background:transparent;color:#aaa;
- text-align:left;margin:3px 0;font-size:13px;
-}
-.nav button.active,.nav button:hover{background:#202020;color:white}
-.nav-icon{width:20px;text-align:center}
-.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
-.main{margin-left:245px;width:calc(100% - 245px);padding:25px 30px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
-.topbar h2{font-size:17px;margin:0}
-.status{font-size:11px;color:#aaa;border:1px solid var(--line);padding:8px 12px;border-radius:20px}
-.status i{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px}
-.page{display:none}.page.active{display:block}
-.hero{padding:30px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,#1b1b1b,#0d0d0d 65%);margin-bottom:20px}
-.hero h1{font-size:30px;margin:0 0 10px;letter-spacing:1px}
-.hero p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
-.card h3{font-size:13px;margin:0 0 10px}
-.stat{font-size:28px;font-weight:800}
-.muted{color:var(--muted);font-size:12px;line-height:1.6}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 14px}
-.section-head h2{font-size:18px;margin:0}
-.btn{border:1px solid #444;background:#eee;color:#111;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700}
-.btn.secondary{background:#1b1b1b;color:#eee;border-color:var(--line)}
-.btn.danger{background:#351717;color:#ffaaaa;border-color:#653333}
-.btn:active{transform:scale(.98)}
-.field{width:100%;padding:12px;background:#0c0c0c;color:white;border:1px solid #333;border-radius:8px;outline:none;margin:6px 0 12px}
-.field:focus{border-color:#888}
-textarea.field{min-height:110px;resize:vertical}
-label{font-size:12px;color:#aaa}
-.form-card{max-width:750px}
-.list{display:grid;gap:10px;margin-top:15px}
-.item{background:#121212;border:1px solid var(--line);border-radius:10px;padding:14px}
-.item-top{display:flex;justify-content:space-between;gap:12px}
-.item strong{font-size:13px}
-.item p{font-size:12px;color:#aaa;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
-.item small{color:#777;font-size:10px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.actions button{font-size:10px;padding:7px 9px}
+:root{--bg:#080808;--panel:#111;--panel2:#191919;--text:#f5f5f5;--muted:#888;--line:#292929;--accent:#dedede;--danger:#ff6464;--green:#75d99b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d0d0d;border-right:1px solid var(--line);padding:20px 14px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px;padding:8px 10px}.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:4px;margin-top:6px}
+.nav-title{font-size:10px;color:#666;margin:25px 10px 9px;letter-spacing:2px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:9px;background:transparent;color:#aaa;text-align:left;margin:3px 0;font-size:13px}
+.nav button.active,.nav button:hover{background:#202020;color:white}.nav-icon{width:20px;text-align:center}.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px 30px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.topbar h2{font-size:17px;margin:0}
+.status{font-size:11px;color:#aaa;border:1px solid var(--line);padding:8px 12px;border-radius:20px}.status i{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px}
+.page{display:none}.page.active{display:block}.hero{padding:30px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,#1b1b1b,#0d0d0d 65%);margin-bottom:20px}
+.hero h1{font-size:30px;margin:0 0 10px;letter-spacing:1px}.hero p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.card h3{font-size:13px;margin:0 0 10px}.stat{font-size:28px;font-weight:800}.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 14px}.section-head h2{font-size:18px;margin:0}
+.btn{border:1px solid #444;background:#eee;color:#111;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700}.btn.secondary{background:#1b1b1b;color:#eee;border-color:var(--line)}.btn.danger{background:#351717;color:#ffaaaa;border-color:#653333}.btn:active{transform:scale(.98)}
+.field{width:100%;padding:12px;background:#0c0c0c;color:white;border:1px solid #333;border-radius:8px;outline:none;margin:6px 0 12px}.field:focus{border-color:#888}
+textarea.field{min-height:110px;resize:vertical}label{font-size:12px;color:#aaa}.form-card{max-width:750px}.list{display:grid;gap:10px;margin-top:15px}
+.item{background:#121212;border:1px solid var(--line);border-radius:10px;padding:14px}.item-top{display:flex;justify-content:space-between;gap:12px}.item strong{font-size:13px}.item p{font-size:12px;color:#aaa;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.item small{color:#777;font-size:10px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:10px;padding:7px 9px}
 .chatbox{height:52vh;min-height:300px;overflow:auto;background:#0e0e0e;border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.bot{background:#202020;align-self:flex-start}
-.msg.user{background:#eee;color:#111;align-self:flex-end}
-.chat-input{display:flex;gap:8px;margin-top:12px}
-.chat-input input{flex:1;min-width:0}
-.empty{text-align:center;color:#777;padding:25px;font-size:12px}
-.search-row{display:flex;gap:8px}
-.search-row input{flex:1;min-width:0}
-.footer{color:#555;font-size:10px;margin-top:30px;text-align:center}
-.install-banner{display:none;background:#171717;border:1px solid #444;padding:14px;border-radius:12px;margin-bottom:16px;align-items:center;justify-content:space-between;gap:10px}
-.install-banner.show{display:flex}
-.install-banner p{font-size:12px;color:#aaa;margin:4px 0}
-@media(max-width:800px){
- .sidebar{width:72px;padding:15px 8px}
- .logo{font-size:13px;padding:8px 2px;letter-spacing:1px}
- .logo small,.nav-title,.nav button span:last-child{display:none}
- .nav button{justify-content:center;padding:13px 5px}
- .nav-icon{font-size:17px}
- .main{margin-left:72px;width:calc(100% - 72px);padding:18px 13px}
- .grid{grid-template-columns:repeat(2,1fr)}
- .hero{padding:21px}.hero h1{font-size:24px}
-}
-@media(max-width:430px){
- .grid{grid-template-columns:1fr 1fr;gap:8px}
- .card{padding:13px}.stat{font-size:23px}
- .topbar{margin-bottom:18px}
-}
+.msg{max-width:88%;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.msg.bot{background:#202020;align-self:flex-start}.msg.user{background:#eee;color:#111;align-self:flex-end}
+.chat-input{display:flex;gap:8px;margin-top:12px}.chat-input input{flex:1;min-width:0}.empty{text-align:center;color:#777;padding:25px;font-size:12px}
+.search-row{display:flex;gap:8px}.search-row input{flex:1;min-width:0}.footer{color:#555;font-size:10px;margin-top:30px;text-align:center}
+.install-banner{display:none;background:#171717;border:1px solid #444;padding:14px;border-radius:12px;margin-bottom:16px;align-items:center;justify-content:space-between;gap:10px}.install-banner.show{display:flex}
+.checkline{display:flex;align-items:flex-start;gap:8px;color:#aaa;font-size:11px;line-height:1.5;margin:8px 0 12px}.checkline input{margin-top:2px;accent-color:#ddd}
+@media(max-width:800px){.sidebar{width:72px;padding:15px 8px}.logo{font-size:13px;padding:8px 2px;letter-spacing:1px}.logo small,.nav-title,.nav button span:last-child{display:none}.nav button{justify-content:center;padding:13px 5px}.nav-icon{font-size:17px}.main{margin-left:72px;width:calc(100% - 72px);padding:18px 13px}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:21px}.hero h1{font-size:24px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px}.stat{font-size:23px}.topbar{margin-bottom:18px}}
 </style>
 </head>
-
 <body>
 <div class="app">
 <aside class="sidebar">
@@ -120,28 +57,14 @@ label{font-size:12px;color:#aaa}
   <button data-page="search"><span class="nav-icon">⌕</span><span>Smart Search</span></button>
   <button data-page="code"><span class="nav-icon">{ }</span><span>Code Studio</span></button>
  </nav>
- <div class="sidebar-bottom nav">
-  <button data-page="settings"><span class="nav-icon">⚙</span><span>Settings & Backup</span></button>
- </div>
+ <div class="sidebar-bottom nav"><button data-page="settings"><span class="nav-icon">⚙</span><span>Settings & Backup</span></button></div>
 </aside>
-
 <main class="main">
- <div class="topbar">
-  <h2 id="pageTitle">Dashboard</h2>
-  <div class="status"><i></i> <span id="connectionStatus">LOCAL MODE</span></div>
- </div>
-
- <div class="install-banner" id="installBanner">
-  <div><strong>Install NOCTIX AI</strong><p>Add NOCTIX to your home screen.</p></div>
-  <button class="btn" onclick="installApp()">Install</button>
- </div>
+ <div class="topbar"><h2 id="pageTitle">Dashboard</h2><div class="status"><i></i> <span id="connectionStatus">CONNECTING...</span></div></div>
+ <div class="install-banner" id="installBanner"><div><strong>Install NOCTIX AI</strong><p>Add NOCTIX to your home screen.</p></div><button class="btn" onclick="installApp()">Install</button></div>
 
  <section class="page active" id="home">
-  <div class="hero">
-   <h1>WELCOME TO NOCTIX</h1>
-   <p>Your personal workspace. Save memories, organize your life, write notes and explore your ideas.</p>
-   <br><button class="btn" onclick="go('chat')">Open Assistant →</button>
-  </div>
+  <div class="hero"><h1>WELCOME TO NOCTIX</h1><p>Your personal workspace. Save memories, organize your life, write notes and explore your ideas.</p><br><button class="btn" onclick="go('chat')">Open Assistant →</button></div>
   <div class="grid">
    <div class="card"><h3>MEMORIES</h3><div class="stat" id="statMemory">0</div><div class="muted">Saved memories</div></div>
    <div class="card"><h3>DOCUMENTS</h3><div class="stat" id="statNotes">0</div><div class="muted">Notes & documents</div></div>
@@ -153,122 +76,50 @@ label{font-size:12px;color:#aaa}
   <div class="section-head"><h2>Quick Actions</h2></div>
   <div class="grid">
    <div class="card"><h3>✧ Save a Memory</h3><p class="muted">Save information to recall later.</p><button class="btn secondary" onclick="go('memory')">Add Memory</button></div>
-   <div class="card"><h3>◉ Ask NOCTIX</h3><p class="muted">Search your saved information.</p><button class="btn secondary" onclick="go('chat')">Open Chat</button></div>
+   <div class="card"><h3>◉ Ask NOCTIX</h3><p class="muted">Ask questions and get AI-generated answers.</p><button class="btn secondary" onclick="go('chat')">Open Chat</button></div>
    <div class="card"><h3>▤ Write a Note</h3><p class="muted">Keep your ideas organized.</p><button class="btn secondary" onclick="go('notes')">Create Note</button></div>
   </div>
  </section>
 
  <section class="page" id="chat">
-  <div class="hero"><h1>NOCTIX ASSISTANT</h1><p>Search your saved memories, notes, tasks and journal.</p></div>
-  <div class="actions">
-   <button class="btn secondary" onclick="newChat()">New Chat</button>
-   <button class="btn secondary" onclick="showChatHistory()">Chat History</button>
-  </div>
+  <div class="hero"><h1>NOCTIX ASSISTANT</h1><p>Ask general questions or ask about relevant information saved in this browser.</p></div>
+  <div class="actions"><button class="btn secondary" onclick="newChat()">New Chat</button><button class="btn secondary" onclick="showChatHistory()">Chat History</button></div>
   <div class="list" id="chatHistoryList" style="display:none"></div>
   <div class="chatbox" id="chatbox"></div>
-  <div class="chat-input">
-   <input class="field" id="question" placeholder="Ask about your saved information..." onkeydown="if(event.key==='Enter')ask()">
-   <button class="btn" onclick="ask()">Send</button>
-  </div>
-  <p class="muted">Local assistant: searches saved data using keywords. It is not connected to a real AI model yet.</p>
+  <label class="checkline"><input type="checkbox" id="useMemory" checked><span>Use relevant saved memories, notes, tasks, journal and code as context for AI replies. Selected information is sent to the NOCTIX AI service when you ask a question.</span></label>
+  <div class="chat-input"><input class="field" id="question" placeholder="Ask NOCTIX anything..." onkeydown="if(event.key==='Enter')ask()"><button class="btn" id="sendButton" onclick="ask()">Send</button></div>
+  <p class="muted">AI powered by your Supabase Edge Function and Groq. Relevant local data is only included when the memory option is enabled. Do not save passwords or highly sensitive information.</p>
  </section>
 
  <section class="page" id="memory">
   <div class="section-head"><h2>Personal Memory</h2></div>
-  <div class="card form-card">
-   <label>Memory title</label><input class="field" id="memTitle" placeholder="Example: My birthday">
-   <label>Information</label><textarea class="field" id="memContent" placeholder="Information to remember..."></textarea>
-   <label>Category</label>
-   <select class="field" id="memCategory"><option>Personal</option><option>Work</option><option>Education</option><option>Preferences</option><option>Important</option><option>Other</option></select>
-   <button class="btn" onclick="addMemory()">Save Memory</button>
-  </div>
-  <div class="section-head"><h2>Saved Memories</h2><span class="muted" id="memoryCount">0 items</span></div>
-  <div class="list" id="memoryList"></div>
+  <div class="card form-card"><label>Memory title</label><input class="field" id="memTitle" placeholder="Example: My birthday"><label>Information</label><textarea class="field" id="memContent" placeholder="Information to remember..."></textarea><label>Category</label><select class="field" id="memCategory"><option>Personal</option><option>Work</option><option>Education</option><option>Preferences</option><option>Important</option><option>Other</option></select><button class="btn" onclick="addMemory()">Save Memory</button></div>
+  <div class="section-head"><h2>Saved Memories</h2><span class="muted" id="memoryCount">0 items</span></div><div class="list" id="memoryList"></div>
  </section>
-
  <section class="page" id="notes">
-  <div class="section-head"><h2>Notes & Documents</h2></div>
-  <div class="card form-card">
-   <label>Title</label><input class="field" id="noteTitle" placeholder="Note title">
-   <label>Content</label><textarea class="field" id="noteContent" placeholder="Write your notes..."></textarea>
-   <button class="btn" onclick="addNote()">Save Note</button>
-  </div>
-  <div class="list" id="noteList"></div>
+  <div class="section-head"><h2>Notes & Documents</h2></div><div class="card form-card"><label>Title</label><input class="field" id="noteTitle" placeholder="Note title"><label>Content</label><textarea class="field" id="noteContent" placeholder="Write your notes..."></textarea><button class="btn" onclick="addNote()">Save Note</button></div><div class="list" id="noteList"></div>
  </section>
-
  <section class="page" id="tasks">
-  <div class="section-head"><h2>Task Manager</h2></div>
-  <div class="card form-card">
-   <label>Task name</label><input class="field" id="taskTitle" placeholder="What do you need to do?">
-   <button class="btn" onclick="addTask()">Add Task</button>
-  </div>
-  <div class="list" id="taskList"></div>
+  <div class="section-head"><h2>Task Manager</h2></div><div class="card form-card"><label>Task name</label><input class="field" id="taskTitle" placeholder="What do you need to do?"><button class="btn" onclick="addTask()">Add Task</button></div><div class="list" id="taskList"></div>
  </section>
-
  <section class="page" id="journal">
-  <div class="section-head"><h2>Daily Journal</h2></div>
-  <div class="card form-card">
-   <label>Today's entry</label><textarea class="field" id="journalContent" placeholder="Write about your day..."></textarea>
-   <button class="btn" onclick="addJournal()">Save Journal</button>
-  </div>
-  <div class="list" id="journalList"></div>
+  <div class="section-head"><h2>Daily Journal</h2></div><div class="card form-card"><label>Today's entry</label><textarea class="field" id="journalContent" placeholder="Write about your day..."></textarea><button class="btn" onclick="addJournal()">Save Journal</button></div><div class="list" id="journalList"></div>
  </section>
-
  <section class="page" id="search">
-  <div class="section-head"><h2>Smart Search</h2></div>
-  <div class="card">
-   <p class="muted">Search memories, notes, tasks, journal and code.</p>
-   <input class="field" id="searchInput" placeholder="Search anything..." oninput="searchData()">
-  </div>
-  <div class="list" id="searchResults"></div>
+  <div class="section-head"><h2>Smart Search</h2></div><div class="card"><p class="muted">Search memories, notes, tasks, journal and code.</p><input class="field" id="searchInput" placeholder="Search anything..." oninput="searchData()"></div><div class="list" id="searchResults"></div>
  </section>
-
  <section class="page" id="code">
-  <div class="section-head"><h2>Code Studio</h2></div>
-  <div class="card form-card">
-   <label>Snippet name</label><input class="field" id="codeTitle" placeholder="Project name">
-   <label>Programming language</label>
-   <select class="field" id="codeLang"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option><option>Other</option></select>
-   <label>Code</label><textarea class="field" id="codeContent" placeholder="Paste your code..." style="min-height:180px"></textarea>
-   <button class="btn" onclick="addCode()">Save Code</button>
-  </div>
-  <div class="list" id="codeList"></div>
+  <div class="section-head"><h2>Code Studio</h2></div><div class="card form-card"><label>Snippet name</label><input class="field" id="codeTitle" placeholder="Project name"><label>Programming language</label><select class="field" id="codeLang"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option><option>Other</option></select><label>Code</label><textarea class="field" id="codeContent" placeholder="Paste your code..." style="min-height:180px"></textarea><button class="btn" onclick="addCode()">Save Code</button></div><div class="list" id="codeList"></div>
  </section>
-
  <section class="page" id="settings">
   <div class="section-head"><h2>Settings & Backup</h2></div>
-  <div class="card">
-   <h3>App Installation</h3>
-   <p class="muted" id="installStatus">Check whether NOCTIX can be installed.</p>
-   <button class="btn" onclick="installApp()">Install NOCTIX</button>
-  </div>
-  <div class="card" style="margin-top:15px">
-   <h3>Data Backup</h3>
-   <p class="muted">Download your saved data as a JSON backup.</p>
-   <button class="btn" onclick="backup()">Export Backup</button>
-   <hr style="border-color:#292929;margin:20px 0">
-   <h3>Restore Backup</h3>
-   <p class="muted">Restore a previous JSON backup. This replaces current saved data.</p>
-   <input class="field" type="file" id="restoreFile" accept=".json,application/json">
-   <button class="btn secondary" onclick="restore()">Restore Data</button>
-  </div>
-  <div class="card" style="margin-top:15px">
-   <h3>Privacy & Storage</h3>
-   <p class="muted">Your data is stored in this browser using LocalStorage. It is not synced to other devices. Anyone using this same browser profile may be able to access it.</p>
-   <p class="muted">Do not store passwords, bank details or identity documents here.</p>
-  </div>
-  <div class="card" style="margin-top:15px">
-   <h3>Danger Zone</h3>
-   <p class="muted">Delete all NOCTIX data stored in this browser.</p>
-   <button class="btn danger" onclick="clearAll()">Delete All Data</button>
-  </div>
-  <div class="card" style="margin-top:15px">
-   <h3>About NOCTIX</h3>
-   <p class="muted">NOCTIX AI V4.0 • Personal Workspace • PWA Edition</p>
-  </div>
+  <div class="card"><h3>App Installation</h3><p class="muted" id="installStatus">Check whether NOCTIX can be installed.</p><button class="btn" onclick="installApp()">Install NOCTIX</button></div>
+  <div class="card" style="margin-top:15px"><h3>Data Backup</h3><p class="muted">Download your saved data as a JSON backup.</p><button class="btn" onclick="backup()">Export Backup</button><hr style="border-color:#292929;margin:20px 0"><h3>Restore Backup</h3><p class="muted">Restore a previous JSON backup. This replaces current saved data.</p><input class="field" type="file" id="restoreFile" accept=".json,application/json"><button class="btn secondary" onclick="restore()">Restore Data</button></div>
+  <div class="card" style="margin-top:15px"><h3>Privacy & Storage</h3><p class="muted">Your memories, notes, tasks, journal, code and chat history are stored in this browser using LocalStorage. They are not synced to other devices or Supabase yet. If you enable memory context in AI Chat, selected relevant items are sent to the NOCTIX AI service to help generate the reply. Anyone using this same browser profile may be able to access local data.</p><p class="muted">Do not store passwords, bank details or identity documents here.</p></div>
+  <div class="card" style="margin-top:15px"><h3>Danger Zone</h3><p class="muted">Delete all NOCTIX data stored in this browser.</p><button class="btn danger" onclick="clearAll()">Delete All Data</button></div>
+  <div class="card" style="margin-top:15px"><h3>About NOCTIX</h3><p class="muted">NOCTIX AI V5.0 • Personal Workspace • Real AI Chat • PWA Edition</p></div>
  </section>
-
- <div class="footer">NOCTIX AI • V4.0 WEB EDITION • POWERED BY NOCTIX</div>
+ <div class="footer">NOCTIX AI • V5.0 WEB EDITION • POWERED BY NOCTIX</div>
 </main>
 </div>
 
@@ -276,312 +127,122 @@ label{font-size:12px;color:#aaa}
 const KEY="noctix_v3_data";
 const CHAT_KEY="noctix_v4_chats";
 const emptyData={memories:[],notes:[],tasks:[],journal:[],codes:[]};
-let data=loadData();
-let chats=loadChats();
-let currentChat=null;
-let deferredInstall=null;
-
-function loadData(){
- try{
-  const saved=JSON.parse(localStorage.getItem(KEY));
-  return {...emptyData,...(saved||{})};
- }catch(e){return {...emptyData};}
-}
-function loadChats(){
- try{
-  const x=JSON.parse(localStorage.getItem(CHAT_KEY));
-  return Array.isArray(x)?x:[];
- }catch(e){return [];}
-}
-function save(){
- try{localStorage.setItem(KEY,JSON.stringify(data));refresh();}
- catch(e){alert("Storage is full. Export a backup and remove some data.");}
-}
-function saveChats(){
- try{localStorage.setItem(CHAT_KEY,JSON.stringify(chats));}
- catch(e){alert("Chat storage is full.");}
- refresh();
-}
+let data=loadData(),chats=loadChats(),currentChat=null,deferredInstall=null;
+function loadData(){try{const saved=JSON.parse(localStorage.getItem(KEY));return {...emptyData,...(saved||{})}}catch(e){return {...emptyData}}}
+function loadChats(){try{const x=JSON.parse(localStorage.getItem(CHAT_KEY));return Array.isArray(x)?x:[]}catch(e){return []}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));refresh()}catch(e){alert("Storage is full. Export a backup and remove some data.")}}
+function saveChats(){try{localStorage.setItem(CHAT_KEY,JSON.stringify(chats))}catch(e){alert("Chat storage is full.")}refresh()}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function date(){return new Date().toLocaleString()}
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function go(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- document.getElementById(page).classList.add("active");
- const titles={home:"Dashboard",chat:"AI Chat",memory:"Personal Memory",notes:"Notes & Documents",tasks:"Tasks",journal:"Daily Journal",search:"Smart Search",code:"Code Studio",settings:"Settings & Backup"};
- document.getElementById("pageTitle").textContent=titles[page]||"NOCTIX";
- if(page==="search")searchData();
- if(page==="chat"&&!currentChat)newChat();
-}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setStatus(s){const el=document.getElementById("connectionStatus");if(el)el.textContent=s}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById(page).classList.add("active");const titles={home:"Dashboard",chat:"AI Chat",memory:"Personal Memory",notes:"Notes & Documents",tasks:"Tasks",journal:"Daily Journal",search:"Smart Search",code:"Code Studio",settings:"Settings & Backup"};document.getElementById("pageTitle").textContent=titles[page]||"NOCTIX";if(page==="search")searchData();if(page==="chat"&&!currentChat)newChat()}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-
-function addMemory(){
- const title=document.getElementById("memTitle").value.trim();
- const content=document.getElementById("memContent").value.trim();
- if(!title||!content)return alert("Add a title and information first.");
- data.memories.unshift({id:id(),title,content,category:document.getElementById("memCategory").value,date:date()});
- document.getElementById("memTitle").value="";
- document.getElementById("memContent").value="";
- save();
+function addMemory(){const title=document.getElementById("memTitle").value.trim(),content=document.getElementById("memContent").value.trim();if(!title||!content)return alert("Add a title and information first.");data.memories.unshift({id:id(),title,content,category:document.getElementById("memCategory").value,date:date()});document.getElementById("memTitle").value="";document.getElementById("memContent").value="";save()}
+function addNote(){const title=document.getElementById("noteTitle").value.trim(),content=document.getElementById("noteContent").value.trim();if(!title||!content)return alert("Add a title and note first.");data.notes.unshift({id:id(),title,content,date:date()});document.getElementById("noteTitle").value="";document.getElementById("noteContent").value="";save()}
+function addTask(){const title=document.getElementById("taskTitle").value.trim();if(!title)return alert("Write a task first.");data.tasks.unshift({id:id(),title,done:false,date:date()});document.getElementById("taskTitle").value="";save()}
+function addJournal(){const content=document.getElementById("journalContent").value.trim();if(!content)return alert("Write something first.");data.journal.unshift({id:id(),title:"Journal Entry",content,date:date()});document.getElementById("journalContent").value="";save()}
+function addCode(){const title=document.getElementById("codeTitle").value.trim(),content=document.getElementById("codeContent").value.trim();if(!title||!content)return alert("Add a name and code first.");data.codes.unshift({id:id(),title,content,lang:document.getElementById("codeLang").value,date:date()});document.getElementById("codeTitle").value="";document.getElementById("codeContent").value="";save()}
+function removeItem(type,itemId){if(!confirm("Delete this item?"))return;data[type]=data[type].filter(x=>x.id!==itemId);save()}
+function editItem(type,itemId){const item=data[type].find(x=>x.id===itemId);if(!item)return;const title=prompt("Edit title:",item.title);if(title===null)return;const content=prompt("Edit content:",item.content||"");if(content===null)return;item.title=title.trim()||item.title;if("content"in item)item.content=content;save()}
+function renderList(type,elementId){const el=document.getElementById(elementId),items=data[type];if(!items.length){el.innerHTML='<div class="empty">Nothing saved yet.</div>';return}el.innerHTML=items.map(x=>`<div class="item"><div class="item-top"><strong>${safe(x.title)}</strong><small>${safe(x.date)}</small></div><p>${safe(x.content||"")}</p>${x.category?`<small>Category: ${safe(x.category)}</small>`:""}${x.lang?`<small>Language: ${safe(x.lang)}</small>`:""}<div class="actions"><button class="btn secondary" onclick="editItem('${type}','${x.id}')">Edit</button><button class="btn danger" onclick="removeItem('${type}','${x.id}')">Delete</button></div></div>`).join("")}
+function renderTasks(){const el=document.getElementById("taskList");if(!data.tasks.length){el.innerHTML='<div class="empty">No tasks yet.</div>';return}el.innerHTML=data.tasks.map(x=>`<div class="item"><div class="item-top"><strong style="${x.done?'text-decoration:line-through;color:#777':''}">${safe(x.title)}</strong><small>${x.done?"Completed":"Pending"}</small></div><div class="actions"><button class="btn secondary" onclick="toggleTask('${x.id}')">${x.done?"Undo":"Complete"}</button><button class="btn danger" onclick="removeItem('tasks','${x.id}')">Delete</button></div></div>`).join("")}
+function toggleTask(itemId){const task=data.tasks.find(x=>x.id===itemId);if(task)task.done=!task.done;save()}
+function refresh(){document.getElementById("statMemory").textContent=data.memories.length;document.getElementById("statNotes").textContent=data.notes.length;document.getElementById("statTasks").textContent=data.tasks.length;document.getElementById("statJournal").textContent=data.journal.length;document.getElementById("statCode").textContent=data.codes.length;document.getElementById("statChats").textContent=chats.reduce((n,c)=>n+c.messages.length,0);document.getElementById("memoryCount").textContent=data.memories.length+" items";renderList("memories","memoryList");renderList("notes","noteList");renderList("journal","journalList");renderList("codes","codeList");renderTasks()}
+function allSearchItems(){return [...data.memories.map(x=>({...x,type:"Memory"})),...data.notes.map(x=>({...x,type:"Note"})),...data.tasks.map(x=>({...x,content:x.title,type:"Task"})),...data.journal.map(x=>({...x,type:"Journal"})),...data.codes.map(x=>({...x,type:"Code"}))]}
+function searchData(){const q=document.getElementById("searchInput").value.trim().toLowerCase(),el=document.getElementById("searchResults");if(!q){el.innerHTML='<div class="empty">Type something to search.</div>';return}const results=allSearchItems().filter(x=>(x.title+" "+(x.content||"")+" "+(x.category||"")).toLowerCase().includes(q));el.innerHTML=results.length?results.map(x=>`<div class="item"><small>${safe(x.type)}</small><strong>${safe(x.title)}</strong><p>${safe(x.content||"")}</p></div>`).join(""):'<div class="empty">No matching information found.</div>'}
+function newChat(){currentChat={id:id(),title:"New Chat",messages:[],date:date()};chats.unshift(currentChat);saveChats();renderChat()}
+function renderChat(){const box=document.getElementById("chatbox");box.innerHTML="";if(!currentChat){box.innerHTML='<div class="msg bot">Welcome to NOCTIX. Start a new chat.</div>';return}if(!currentChat.messages.length){const d=document.createElement("div");d.className="msg bot";d.textContent="Hello! I am NOCTIX. Ask me anything.";box.appendChild(d);return}currentChat.messages.forEach(m=>{const d=document.createElement("div");d.className="msg "+m.type;d.textContent=m.text;box.appendChild(d)});box.scrollTop=box.scrollHeight}
+function addMessage(text,type){if(!currentChat)newChat();currentChat.messages.push({text,type,date:date()});if(type==="user"&&currentChat.title==="New Chat")currentChat.title=text.slice(0,35);saveChats();renderChat()}
+function buildMemoryContext(question){
+ const words=question.toLowerCase().split(/[^a-z0-9\u0980-\u09ff]+/).filter(w=>w.length>1);
+ const items=allSearchItems().map(x=>{const hay=(x.title+" "+(x.content||"")+" "+(x.category||"")+" "+(x.lang||"")).toLowerCase();const score=words.reduce((n,w)=>n+(hay.includes(w)?1:0),0);return {...x,score}}).sort((a,b)=>b.score-a.score);
+ let selected=items.filter(x=>x.score>0).slice(0,6);
+ if(!selected.length)selected=items.slice(0,3);
+ return selected.map(x=>`[${x.type}] ${x.title}${x.category?" (Category: "+x.category+")":""}\n${String(x.content||"").slice(0,650)}`).join("\n\n").slice(0,2300);
 }
-function addNote(){
- const title=document.getElementById("noteTitle").value.trim(),content=document.getElementById("noteContent").value.trim();
- if(!title||!content)return alert("Add a title and note first.");
- data.notes.unshift({id:id(),title,content,date:date()});
- document.getElementById("noteTitle").value="";document.getElementById("noteContent").value="";save();
-}
-function addTask(){
- const title=document.getElementById("taskTitle").value.trim();
- if(!title)return alert("Write a task first.");
- data.tasks.unshift({id:id(),title,done:false,date:date()});
- document.getElementById("taskTitle").value="";save();
-}
-function addJournal(){
- const content=document.getElementById("journalContent").value.trim();
- if(!content)return alert("Write something first.");
- data.journal.unshift({id:id(),title:"Journal Entry",content,date:date()});
- document.getElementById("journalContent").value="";save();
-}
-function addCode(){
- const title=document.getElementById("codeTitle").value.trim(),content=document.getElementById("codeContent").value.trim();
- if(!title||!content)return alert("Add a name and code first.");
- data.codes.unshift({id:id(),title,content,lang:document.getElementById("codeLang").value,date:date()});
- document.getElementById("codeTitle").value="";document.getElementById("codeContent").value="";save();
-}
-function removeItem(type,itemId){
- if(!confirm("Delete this item?"))return;
- data[type]=data[type].filter(x=>x.id!==itemId);save();
-}
-function editItem(type,itemId){
- const item=data[type].find(x=>x.id===itemId);if(!item)return;
- const title=prompt("Edit title:",item.title);if(title===null)return;
- const content=prompt("Edit content:",item.content||"");if(content===null)return;
- item.title=title.trim()||item.title;
- if("content" in item)item.content=content;
- save();
-}
-function renderList(type,elementId){
- const el=document.getElementById(elementId),items=data[type];
- if(!items.length){el.innerHTML='<div class="empty">Nothing saved yet.</div>';return;}
- el.innerHTML=items.map(x=>`
- <div class="item">
- <div class="item-top"><strong>${safe(x.title)}</strong><small>${safe(x.date)}</small></div>
- <p>${safe(x.content||"")}</p>
- ${x.category?`<small>Category: ${safe(x.category)}</small>`:""}
- ${x.lang?`<small>Language: ${safe(x.lang)}</small>`:""}
- <div class="actions">
- <button class="btn secondary" onclick="editItem('${type}','${x.id}')">Edit</button>
- <button class="btn danger" onclick="removeItem('${type}','${x.id}')">Delete</button>
- </div></div>`).join("");
-}
-function renderTasks(){
- const el=document.getElementById("taskList");
- if(!data.tasks.length){el.innerHTML='<div class="empty">No tasks yet.</div>';return;}
- el.innerHTML=data.tasks.map(x=>`
- <div class="item"><div class="item-top">
- <strong style="${x.done?'text-decoration:line-through;color:#777':''}">${safe(x.title)}</strong>
- <small>${x.done?"Completed":"Pending"}</small></div>
- <div class="actions">
- <button class="btn secondary" onclick="toggleTask('${x.id}')">${x.done?"Undo":"Complete"}</button>
- <button class="btn danger" onclick="removeItem('tasks','${x.id}')">Delete</button>
- </div></div>`).join("");
-}
-function toggleTask(itemId){
- const task=data.tasks.find(x=>x.id===itemId);
- if(task)task.done=!task.done;
- save();
-}
-function refresh(){
- document.getElementById("statMemory").textContent=data.memories.length;
- document.getElementById("statNotes").textContent=data.notes.length;
- document.getElementById("statTasks").textContent=data.tasks.length;
- document.getElementById("statJournal").textContent=data.journal.length;
- document.getElementById("statCode").textContent=data.codes.length;
- document.getElementById("statChats").textContent=chats.reduce((n,c)=>n+c.messages.length,0);
- document.getElementById("memoryCount").textContent=data.memories.length+" items";
- renderList("memories","memoryList");
- renderList("notes","noteList");
- renderList("journal","journalList");
- renderList("codes","codeList");
- renderTasks();
-}
-function allSearchItems(){
- return [
- ...data.memories.map(x=>({...x,type:"Memory"})),
- ...data.notes.map(x=>({...x,type:"Note"})),
- ...data.tasks.map(x=>({...x,content:x.title,type:"Task"})),
- ...data.journal.map(x=>({...x,type:"Journal"})),
- ...data.codes.map(x=>({...x,type:"Code"}))
- ];
-}
-function searchData(){
- const q=document.getElementById("searchInput").value.trim().toLowerCase();
- const el=document.getElementById("searchResults");
- if(!q){el.innerHTML='<div class="empty">Type something to search.</div>';return;}
- const results=allSearchItems().filter(x=>(x.title+" "+(x.content||"")+" "+(x.category||"")).toLowerCase().includes(q));
- el.innerHTML=results.length?results.map(x=>`<div class="item"><small>${safe(x.type)}</small><strong>${safe(x.title)}</strong><p>${safe(x.content||"")}</p></div>`).join(""):'<div class="empty">No matching information found.</div>';
-}
-
-function newChat(){
- currentChat={id:id(),title:"New Chat",messages:[],date:date()};
- chats.unshift(currentChat);saveChats();renderChat();
-}
-function renderChat(){
- const box=document.getElementById("chatbox");box.innerHTML="";
- if(!currentChat){box.innerHTML='<div class="msg bot">Welcome to NOCTIX. Start a new chat.</div>';return;}
- if(!currentChat.messages.length){
-  const d=document.createElement("div");d.className="msg bot";d.textContent="Hello! I am NOCTIX. Ask me to search your saved information.";box.appendChild(d);return;
- }
- currentChat.messages.forEach(m=>{
-  const d=document.createElement("div");d.className="msg "+m.type;d.textContent=m.text;box.appendChild(d);
- });
- box.scrollTop=box.scrollHeight;
-}
-function addMessage(text,type){
- if(!currentChat)newChat();
- currentChat.messages.push({text,type,date:date()});
- if(type==="user"&&currentChat.title==="New Chat")currentChat.title=text.slice(0,35);
- saveChats();renderChat();
-}
-function ask(){
+async function ask(){
  const input=document.getElementById("question"),q=input.value.trim();if(!q)return;
- input.value="";addMessage(q,"user");
- const words=q.toLowerCase().split(/[^a-z0-9\u0980-\u09ff]+/).filter(w=>w.length>1);
- const results=allSearchItems().map(x=>{
-  const hay=(x.title+" "+(x.content||"")+" "+(x.category||"")).toLowerCase();
-  const score=words.reduce((n,w)=>n+(hay.includes(w)?1:0),0);
-  return {...x,score};
- }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
- let answer;
- if(results.length){
-  answer="I found these matches in your saved data:\n\n"+results.map((x,i)=>`${i+1}. [${x.type}] ${x.title}\n${x.content||""}`).join("\n\n")+"\n\nThese are keyword matches, not AI-generated answers.";
- }else{
-  answer="I couldn't find a matching item in your saved data. Try different keywords or save the information first.";
- }
- addMessage(answer,"bot");
-}
-function showChatHistory(){
- const el=document.getElementById("chatHistoryList");
- el.style.display=el.style.display==="none"?"grid":"none";
- el.innerHTML=chats.map(c=>`
- <div class="item"><strong>${safe(c.title)}</strong><small> ${safe(c.date)}</small>
- <div class="actions">
- <button class="btn secondary" onclick="openChat('${c.id}')">Open</button>
- <button class="btn danger" onclick="deleteChat('${c.id}')">Delete</button>
- </div></div>`).join("")||'<div class="empty">No saved chats.</div>';
-}
-function openChat(chatId){
- currentChat=chats.find(c=>c.id===chatId)||null;renderChat();
- document.getElementById("chatHistoryList").style.display="none";
-}
-function deleteChat(chatId){
- if(!confirm("Delete this chat?"))return;
- chats=chats.filter(c=>c.id!==chatId);
- if(currentChat&&currentChat.id===chatId)currentChat=null;
- saveChats();showChatHistory();renderChat();
-}
-
-function backup(){
- const full={data,chats};
- const blob=new Blob([JSON.stringify(full,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="noctix-backup.json";a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function restore(){
- const file=document.getElementById("restoreFile").files[0];
- if(!file)return alert("Choose a backup file first.");
- if(!confirm("Restore this backup? Current saved data will be replaced."))return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const restored=JSON.parse(reader.result);
-   const restoredData=restored.data||restored;
-   for(const k of Object.keys(emptyData)){
-    if(!Array.isArray(restoredData[k]))throw new Error("Invalid backup");
-   }
-   data=restoredData;
-   if(Array.isArray(restored.chats))chats=restored.chats;
-   save();saveChats();alert("Backup restored successfully.");
-  }catch(e){alert("This backup file is not valid.");}
- };
- reader.readAsText(file);
-}
-function clearAll(){
- if(!confirm("Delete ALL NOCTIX data in this browser? This cannot be undone."))return;
- data={...emptyData};chats=[];currentChat=null;
- save();saveChats();renderChat();
- alert("Local NOCTIX data cleared.");
-}
-
-window.addEventListener("beforeinstallprompt",event=>{
- event.preventDefault();deferredInstall=event;
- document.getElementById("installBanner").classList.add("show");
- document.getElementById("installStatus").textContent="NOCTIX is ready to install.";
-});
-async function installApp(){
- if(deferredInstall){
-  deferredInstall.prompt();
-  await deferredInstall.userChoice;
-  deferredInstall=null;
-  document.getElementById("installBanner").classList.remove("show");
- }else{
-  alert("If Install is unavailable, open Chrome menu ⋮ and choose 'Install app' or 'Add to Home screen'.");
+ input.value="";
+ const targetChat=currentChat|| (newChat(),currentChat);
+ addMessage(q,"user");
+ const chatId=targetChat.id;
+ const useMemory=document.getElementById("useMemory").checked;
+ const context=useMemory?buildMemoryContext(q):"";
+ const messages=targetChat.messages.slice(-10).map(m=>({role:m.type==="bot"?"assistant":"user",content:m.text}));
+ const last=messages[messages.length-1];
+ if(last&&last.role==="user"&&context)last.content+="\n\nRelevant saved context (may help answer the user):\n"+context;
+ const pending={text:"NOCTIX is thinking...",type:"bot",date:date()};
+ targetChat.messages.push(pending);saveChats();
+ if(currentChat&&currentChat.id===chatId)renderChat();
+ const send=document.getElementById("sendButton");send.disabled=true;send.textContent="...";
+ try{
+  if(!window.noctixReady)throw new Error("Supabase connection is not initialized. Reload the page.");
+  await window.noctixReady;
+  const {data:sessionData,error:sessionError}=await window.noctixSupabase.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!sessionData.session)throw new Error("Guest session missing. Reload the page.");
+  const response=await fetch("https://jkthcjqtghqyicfhoztu.supabase.co/functions/v1/swift-function",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionData.session.access_token,"apikey":window.NOCTIX_SUPABASE_KEY},
+   body:JSON.stringify({messages})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||result.message||("AI request failed ("+response.status+")."));
+  if(!result.reply)throw new Error("The AI service returned an empty reply.");
+  pending.text=result.reply;
+ }catch(error){
+  console.error("NOCTIX AI error:",error);
+  pending.text="Connection error: "+(error.message||"Unable to reach the AI service.")+"\n\nCheck your internet connection and Supabase Edge Function settings.";
+ }finally{
+  saveChats();
+  if(currentChat&&currentChat.id===chatId)renderChat();
+  send.disabled=false;send.textContent="Send";
  }
 }
-window.addEventListener("appinstalled",()=>{
- document.getElementById("installBanner").classList.remove("show");
- document.getElementById("installStatus").textContent="NOCTIX has been installed.";
-});
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js")
-   .then(()=>{document.getElementById("connectionStatus").textContent="PWA READY";})
-   .catch(()=>{document.getElementById("connectionStatus").textContent="LOCAL MODE";});
- });
-}
-
-if("onLine" in navigator){
- const updateNetwork=()=>{if(!navigator.serviceWorker.controller)document.getElementById("connectionStatus").textContent=navigator.onLine?"LOCAL MODE":"OFFLINE";};
- window.addEventListener("online",updateNetwork);
- window.addEventListener("offline",updateNetwork);
-}
-refresh();
-renderChat();
+function showChatHistory(){const el=document.getElementById("chatHistoryList");el.style.display=el.style.display==="none"?"grid":"none";el.innerHTML=chats.map(c=>`<div class="item"><strong>${safe(c.title)}</strong><small> ${safe(c.date)}</small><div class="actions"><button class="btn secondary" onclick="openChat('${c.id}')">Open</button><button class="btn danger" onclick="deleteChat('${c.id}')">Delete</button></div></div>`).join("")||'<div class="empty">No saved chats.</div>'}
+function openChat(chatId){currentChat=chats.find(c=>c.id===chatId)||null;renderChat();document.getElementById("chatHistoryList").style.display="none"}
+function deleteChat(chatId){if(!confirm("Delete this chat?"))return;chats=chats.filter(c=>c.id!==chatId);if(currentChat&&currentChat.id===chatId)currentChat=null;saveChats();showChatHistory();renderChat()}
+function backup(){const full={data,chats};const blob=new Blob([JSON.stringify(full,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="noctix-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function restore(){const file=document.getElementById("restoreFile").files[0];if(!file)return alert("Choose a backup file first.");if(!confirm("Restore this backup? Current saved data will be replaced."))return;const reader=new FileReader();reader.onload=()=>{try{const restored=JSON.parse(reader.result),restoredData=restored.data||restored;for(const k of Object.keys(emptyData)){if(!Array.isArray(restoredData[k]))throw new Error("Invalid backup")}data=restoredData;if(Array.isArray(restored.chats))chats=restored.chats;save();saveChats();alert("Backup restored successfully.")}catch(e){alert("This backup file is not valid.")}};reader.readAsText(file)}
+function clearAll(){if(!confirm("Delete ALL NOCTIX data in this browser? This cannot be undone."))return;data={...emptyData};chats=[];currentChat=null;save();saveChats();renderChat();alert("Local NOCTIX data cleared.")}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstall=event;document.getElementById("installBanner").classList.add("show");document.getElementById("installStatus").textContent="NOCTIX is ready to install."});
+async function installApp(){if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById("installBanner").classList.remove("show")}else alert("If Install is unavailable, open Chrome menu ⋮ and choose 'Install app' or 'Add to Home screen'.")}
+window.addEventListener("appinstalled",()=>{document.getElementById("installBanner").classList.remove("show");document.getElementById("installStatus").textContent="NOCTIX has been installed."});
+if("serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(e=>console.warn("PWA service worker:",e))})}
+window.addEventListener("offline",()=>setStatus("OFFLINE"));
+window.addEventListener("online",()=>{if(window.noctixReady)window.noctixReady.then(()=>setStatus("SUPABASE READY")).catch(()=>setStatus("CONNECTION ERROR"))});
+refresh();renderChat();
 </script>
+
 <script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL =
-'https://jkthcjqtghqyicfhoztu.supabase.co';
+const SUPABASE_URL = 'https://jkthcjqtghqyicfhoztu.supabase.co';
+const SUPABASE_KEY = 'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE';
 
-const SUPABASE_KEY = 'sb_publishable_r_b3lrGfjvb_lOAQtJxmDA_OB-wdVyu';
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+window.NOCTIX_SUPABASE_KEY = SUPABASE_KEY;
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 window.noctixSupabase = supabase;
 
-async function startNoctixGuest() {
-  const { data, error } =
-    await supabase.auth.signInAnonymously();
-
-  if (error) {
-    console.error('Guest login error:', error.message);
-    return;
+window.noctixReady = (async () => {
+  const { data: current, error: getError } = await supabase.auth.getSession();
+  if (getError) throw getError;
+  if (!current.session) {
+    const { error } = await supabase.auth.signInAnonymously();
+    if (error) throw error;
   }
+  const { data: verified, error: verifyError } = await supabase.auth.getSession();
+  if (verifyError) throw verifyError;
+  if (!verified.session) throw new Error('Could not create a guest session.');
+  document.getElementById('connectionStatus').textContent = 'SUPABASE READY';
+  return true;
+})();
 
-  console.log('NOCTIX Guest Mode Ready');
-}
-
-startNoctixGuest();
-</script></body>
+window.noctixReady.catch(error => {
+  console.error('NOCTIX Supabase connection:', error);
+  document.getElementById('connectionStatus').textContent = 'CONNECTION ERROR';
+});
+</script>
+</body>
 </html>
