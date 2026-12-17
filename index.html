@@ -554,5 +554,34 @@ if("onLine" in navigator){
 refresh();
 renderChat();
 </script>
-</body>
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL =
+'https://jkthcjqtghqyicfhoztu.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_r_b3lrGfjvb_lOAQtJxmDA_OB-wdVyu';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+window.noctixSupabase = supabase;
+
+async function startNoctixGuest() {
+  const { data, error } =
+    await supabase.auth.signInAnonymously();
+
+  if (error) {
+    console.error('Guest login error:', error.message);
+    return;
+  }
+
+  console.log('NOCTIX Guest Mode Ready');
+}
+
+startNoctixGuest();
+</script></body>
 </html>
