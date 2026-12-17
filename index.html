@@ -1,227 +1,473 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 <title>NOCTIX AI</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
 <style>
+:root{
+ --bg:#080808;--panel:#111;--panel2:#171717;
+ --text:#f5f5f5;--muted:#888;--line:#292929;
+ --accent:#d8d8d8;--danger:#ff6464;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:20px;border-bottom:1px solid #252525;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
-.logo span{color:#999}
-.status{font-size:11px;color:#aaa}
-nav{display:flex;gap:8px;padding:12px;overflow-x:auto;border-bottom:1px solid #252525}
-nav button,.action{background:#191919;color:white;border:1px solid #333;padding:11px 15px;border-radius:9px;white-space:nowrap;cursor:pointer}
-nav button.active{background:#eee;color:#111}
-main{max-width:850px;margin:auto;padding:20px}
-h1{font-size:28px}
-.muted{color:#999;font-size:13px;line-height:1.6}
-.panel{display:none}
-.panel.active{display:block}
-.card{background:#141414;border:1px solid #292929;border-radius:14px;padding:17px;margin:13px 0}
-input,textarea{width:100%;background:#090909;border:1px solid #383838;color:white;padding:13px;border-radius:9px;margin:7px 0;font:inherit}
-textarea{min-height:110px;resize:vertical}
-.primary{background:#eee;color:#111;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
-.item{background:#191919;padding:13px;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
-.item button{float:right;background:none;color:#aaa;border:0;cursor:pointer}
-.chat{height:300px;overflow-y:auto;background:#111;border:1px solid #292929;border-radius:12px;padding:12px}
-.message{padding:11px;margin:8px 0;border-radius:9px;background:#222;white-space:pre-wrap;overflow-wrap:anywhere}
-footer{text-align:center;color:#666;font-size:11px;padding:25px}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;background:#0d0d0d;border-right:1px solid var(--line);
+ padding:20px 14px;position:fixed;inset:0 auto 0 0;
+ display:flex;flex-direction:column;z-index:5;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px;padding:8px 10px}
+.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:4px;margin-top:6px}
+.nav-title{font-size:10px;color:#666;margin:25px 10px 9px;letter-spacing:2px}
+.nav button{
+ display:flex;align-items:center;gap:12px;width:100%;
+ padding:12px;border:0;border-radius:9px;background:transparent;
+ color:#aaa;text-align:left;margin:3px 0;font-size:13px;
+}
+.nav button.active,.nav button:hover{background:#202020;color:white}
+.nav-icon{width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px 30px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.topbar h2{font-size:17px;margin:0}
+.status{font-size:11px;color:#aaa;border:1px solid var(--line);padding:8px 12px;border-radius:20px}
+.status i{display:inline-block;width:7px;height:7px;background:#75d99b;border-radius:50%;margin-right:6px}
+.page{display:none}.page.active{display:block}
+.hero{
+ padding:30px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(130deg,#1b1b1b,#0d0d0d 65%);
+ margin-bottom:20px;
+}
+.hero h1{font-size:30px;margin:0 0 10px;letter-spacing:1px}
+.hero p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.card h3{font-size:13px;margin:0 0 10px}
+.stat{font-size:28px;font-weight:800}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 14px}
+.section-head h2{font-size:18px;margin:0}
+.btn{
+ border:1px solid #444;background:#eee;color:#111;
+ border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700;
+}
+.btn.secondary{background:#1b1b1b;color:#eee;border-color:var(--line)}
+.btn.danger{background:#351717;color:#ffaaaa;border-color:#653333}
+.btn:active{transform:scale(.98)}
+.field{
+ width:100%;padding:12px;background:#0c0c0c;color:white;
+ border:1px solid #333;border-radius:8px;outline:none;margin:6px 0 12px;
+}
+textarea.field{min-height:110px;resize:vertical}
+label{font-size:12px;color:#aaa}
+.form-card{max-width:750px}
+.list{display:grid;gap:10px;margin-top:15px}
+.item{background:#121212;border:1px solid var(--line);border-radius:10px;padding:14px}
+.item-top{display:flex;justify-content:space-between;gap:12px}
+.item strong{font-size:13px}
+.item p{font-size:12px;color:#aaa;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.item small{color:#777;font-size:10px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:10px;padding:7px 9px}
+.chatbox{
+ height:52vh;min-height:300px;overflow:auto;background:#0e0e0e;
+ border:1px solid var(--line);border-radius:12px;padding:15px;
+ display:flex;flex-direction:column;gap:12px;
+}
+.msg{max-width:88%;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:#202020;align-self:flex-start}
+.msg.user{background:#eee;color:#111;align-self:flex-end}
+.chat-input{display:flex;gap:8px;margin-top:12px}
+.chat-input input{flex:1;min-width:0}
+.empty{text-align:center;color:#777;padding:25px;font-size:12px}
+.search-row{display:flex;gap:8px}
+.search-row input{flex:1;min-width:0}
+.mobile-menu{display:none}
+.footer{color:#555;font-size:10px;margin-top:30px;text-align:center}
+@media(max-width:800px){
+ .sidebar{width:72px;padding:15px 8px}
+ .logo{font-size:13px;padding:8px 2px;letter-spacing:1px}
+ .logo small,.nav-title,.nav button span:last-child{display:none}
+ .nav button{justify-content:center;padding:13px 5px}
+ .nav-icon{font-size:17px}
+ .main{margin-left:72px;width:calc(100% - 72px);padding:18px 13px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:21px}
+ .hero h1{font-size:24px}
+}
+@media(max-width:430px){
+ .grid{grid-template-columns:1fr 1fr;gap:8px}
+ .card{padding:13px}
+ .stat{font-size:23px}
+ .topbar{margin-bottom:18px}
+}
 </style>
 </head>
+
 <body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">NOCTIX<small>PERSONAL AI SYSTEM</small></div>
 
-<header>
-<div>
-<div class="logo">NOCTIX<span> AI</span></div>
-<div class="status">PERSONAL INTELLIGENCE SYSTEM</div>
-</div>
-<div class="status">● LOCAL MODE</div>
-</header>
+ <div class="nav-title">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+  <button data-page="chat"><span class="nav-icon">◉</span><span>AI Chat</span></button>
+  <button data-page="memory"><span class="nav-icon">✧</span><span>Personal Memory</span></button>
+  <button data-page="notes"><span class="nav-icon">▤</span><span>Notes & Documents</span></button>
+  <button data-page="tasks"><span class="nav-icon">✓</span><span>Tasks</span></button>
+  <button data-page="journal"><span class="nav-icon">▧</span><span>Daily Journal</span></button>
+  <button data-page="search"><span class="nav-icon">⌕</span><span>Smart Search</span></button>
+  <button data-page="code"><span class="nav-icon">{ }</span><span>Code Studio</span></button>
+ </nav>
 
-<nav>
-<button class="active" onclick="show('home',this)">Home</button>
-<button onclick="show('chat',this)">AI Chat</button>
-<button onclick="show('memory',this)">Memory</button>
-<button onclick="show('documents',this)">Documents</button>
-<button onclick="show('search',this)">Search</button>
-<button onclick="show('code',this)">Code Studio</button>
-</nav>
+ <div class="sidebar-bottom nav">
+  <button data-page="settings"><span class="nav-icon">⚙</span><span>Settings & Backup</span></button>
+ </div>
+</aside>
 
-<main>
+<main class="main">
+ <div class="topbar">
+  <h2 id="pageTitle">Dashboard</h2>
+  <div class="status"><i></i> LOCAL MODE</div>
+ </div>
 
-<section id="home" class="panel active">
-<h1>Welcome, Jisan.</h1>
-<p class="muted">Your personal space. Your memories. Your knowledge.</p>
-<div class="card">
-<h3>Personal Dashboard</h3>
-<p id="stats" class="muted">Loading your information...</p>
-</div>
-<div class="card">
-<h3>Quick Access</h3>
-<button class="primary" onclick="show('memory')">+ Add Memory</button>
-<button class="action" onclick="show('chat')">Open AI Chat</button>
-</div>
-<div class="card">
-<h3>About NOCTIX</h3>
-<p class="muted">A personal knowledge assistant designed to store and organize your information.</p>
-</div>
-</section>
+ <section class="page active" id="home">
+  <div class="hero">
+   <h1>WELCOME TO NOCTIX</h1>
+   <p>Your personal workspace. Save your memories, organize your life, write notes and explore your ideas.</p>
+   <br><button class="btn" onclick="go('chat')">Open Assistant →</button>
+  </div>
+  <div class="grid">
+   <div class="card"><h3>MEMORIES</h3><div class="stat" id="statMemory">0</div><div class="muted">Saved memories</div></div>
+   <div class="card"><h3>DOCUMENTS</h3><div class="stat" id="statNotes">0</div><div class="muted">Notes & documents</div></div>
+   <div class="card"><h3>TASKS</h3><div class="stat" id="statTasks">0</div><div class="muted">Total tasks</div></div>
+   <div class="card"><h3>JOURNAL</h3><div class="stat" id="statJournal">0</div><div class="muted">Journal entries</div></div>
+   <div class="card"><h3>CODE SNIPPETS</h3><div class="stat" id="statCode">0</div><div class="muted">Saved code</div></div>
+   <div class="card"><h3>STORAGE</h3><div class="stat">LOCAL</div><div class="muted">This browser only</div></div>
+  </div>
+  <div class="section-head"><h2>Quick Actions</h2></div>
+  <div class="grid">
+   <div class="card"><h3>✧ Save a Memory</h3><p class="muted">Save information you want to recall later.</p><button class="btn secondary" onclick="go('memory')">Add Memory</button></div>
+   <div class="card"><h3>◉ Ask NOCTIX</h3><p class="muted">Search your saved memories using a question.</p><button class="btn secondary" onclick="go('chat')">Open Chat</button></div>
+   <div class="card"><h3>▤ Write a Note</h3><p class="muted">Keep your ideas and important notes organized.</p><button class="btn secondary" onclick="go('notes')">Create Note</button></div>
+  </div>
+ </section>
 
-<section id="chat" class="panel">
-<h2>NOCTIX Assistant</h2>
-<p class="muted">Ask questions about information saved in your Memory.</p>
-<div class="chat" id="chatbox">
-<div class="message">Hello Jisan! I can search your saved memories. What would you like to know?</div>
-</div>
-<input id="question" placeholder="Ask NOCTIX something...">
-<button class="primary" onclick="ask()">Send Message</button>
-</section>
+ <section class="page" id="chat">
+  <div class="hero"><h1>NOCTIX ASSISTANT</h1><p>Ask questions about information you have saved in your Personal Memory.</p></div>
+  <div class="chatbox" id="chatbox">
+   <div class="msg bot">Hello! I am NOCTIX. Save information in Personal Memory, then ask me to find it.</div>
+  </div>
+  <div class="chat-input">
+   <input class="field" id="question" placeholder="Ask about your saved memories..." onkeydown="if(event.key==='Enter')ask()">
+   <button class="btn" onclick="ask()">Send</button>
+  </div>
+  <p class="muted">V3 local assistant: searches your saved data. Real AI will be connected later.</p>
+  <button class="btn secondary" onclick="clearChat()">Clear Chat</button>
+ </section>
 
-<section id="memory" class="panel">
-<h2>Personal Memory</h2>
-<p class="muted">Save information about yourself. It stays in this browser.</p>
-<div class="card">
-<input id="mtitle" placeholder="Memory title">
-<textarea id="mcontent" placeholder="Write your information here..."></textarea>
-<button class="primary" onclick="saveMemory()">Save Memory</button>
-</div>
-<div id="memoryList"></div>
-</section>
+ <section class="page" id="memory">
+  <div class="section-head"><h2>Personal Memory</h2></div>
+  <div class="card form-card">
+   <label>Memory title</label><input class="field" id="memTitle" placeholder="Example: My birthday">
+   <label>Information</label><textarea class="field" id="memContent" placeholder="Write the information you want NOCTIX to remember..."></textarea>
+   <label>Category</label>
+   <select class="field" id="memCategory">
+    <option>Personal</option><option>Work</option><option>Education</option><option>Preferences</option><option>Important</option><option>Other</option>
+   </select>
+   <button class="btn" onclick="addMemory()">Save Memory</button>
+  </div>
+  <div class="section-head"><h2>Saved Memories</h2><span class="muted" id="memoryCount">0 items</span></div>
+  <div class="list" id="memoryList"></div>
+ </section>
 
-<section id="documents" class="panel">
-<h2>My Documents</h2>
-<p class="muted">Save text notes and important information.</p>
-<div class="card">
-<input id="dtitle" placeholder="Document name">
-<textarea id="dcontent" placeholder="Write your document..."></textarea>
-<button class="primary" onclick="saveDocument()">Save Document</button>
-</div>
-<div id="documentList"></div>
-</section>
+ <section class="page" id="notes">
+  <div class="section-head"><h2>Notes & Documents</h2></div>
+  <div class="card form-card">
+   <label>Title</label><input class="field" id="noteTitle" placeholder="Note title">
+   <label>Content</label><textarea class="field" id="noteContent" placeholder="Write your notes here..."></textarea>
+   <button class="btn" onclick="addNote()">Save Note</button>
+  </div>
+  <div class="list" id="noteList"></div>
+ </section>
 
-<section id="search" class="panel">
-<h2>Smart Search</h2>
-<p class="muted">Find information saved in your memories and documents.</p>
-<input id="searchInput" placeholder="Search anything..." oninput="searchData()">
-<div id="searchResults"></div>
-</section>
+ <section class="page" id="tasks">
+  <div class="section-head"><h2>Task Manager</h2></div>
+  <div class="card form-card">
+   <label>Task name</label><input class="field" id="taskTitle" placeholder="What do you need to do?">
+   <button class="btn" onclick="addTask()">Add Task</button>
+  </div>
+  <div class="list" id="taskList"></div>
+ </section>
 
-<section id="code" class="panel">
-<h2>Code Studio</h2>
-<p class="muted">A place to write and save your code snippets.</p>
-<div class="card">
-<input id="codetitle" placeholder="Project name">
-<textarea id="codecontent" placeholder="Write your code here..."></textarea>
-<button class="primary" onclick="saveCode()">Save Code</button>
-</div>
-<div id="codeList"></div>
-</section>
+ <section class="page" id="journal">
+  <div class="section-head"><h2>Daily Journal</h2></div>
+  <div class="card form-card">
+   <label>Today's entry</label><textarea class="field" id="journalContent" placeholder="Write about your day..."></textarea>
+   <button class="btn" onclick="addJournal()">Save Journal</button>
+  </div>
+  <div class="list" id="journalList"></div>
+ </section>
 
+ <section class="page" id="search">
+  <div class="section-head"><h2>Smart Search</h2></div>
+  <div class="card">
+   <p class="muted">Search your memories, notes, tasks and journal entries.</p>
+   <div class="search-row">
+    <input class="field" id="searchInput" placeholder="Search anything..." oninput="searchData()">
+   </div>
+  </div>
+  <div class="list" id="searchResults"></div>
+ </section>
+
+ <section class="page" id="code">
+  <div class="section-head"><h2>Code Studio</h2></div>
+  <div class="card form-card">
+   <label>Snippet name</label><input class="field" id="codeTitle" placeholder="Example: My HTML project">
+   <label>Programming language</label>
+   <select class="field" id="codeLang"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option><option>Other</option></select>
+   <label>Code</label><textarea class="field" id="codeContent" placeholder="Paste your code here..." style="min-height:180px"></textarea>
+   <button class="btn" onclick="addCode()">Save Code</button>
+  </div>
+  <div class="list" id="codeList"></div>
+ </section>
+
+ <section class="page" id="settings">
+  <div class="section-head"><h2>Settings & Backup</h2></div>
+  <div class="card">
+   <h3>Data Backup</h3>
+   <p class="muted">Download your saved NOCTIX data as a JSON backup file.</p>
+   <button class="btn" onclick="backup()">Export Backup</button>
+   <hr style="border-color:#292929;margin:20px 0">
+   <h3>Restore Backup</h3>
+   <p class="muted">Restore a previous JSON backup. This replaces current saved data.</p>
+   <input class="field" type="file" id="restoreFile" accept=".json,application/json">
+   <button class="btn secondary" onclick="restore()">Restore Data</button>
+  </div>
+  <div class="card" style="margin-top:15px">
+   <h3>Privacy & Storage</h3>
+   <p class="muted">Your data is stored in this browser using LocalStorage. It is not synced to other devices. Anyone using this same browser profile may be able to access it.</p>
+   <p class="muted">Do not save account passwords, bank details, identity documents or other highly sensitive information here.</p>
+  </div>
+  <div class="card" style="margin-top:15px">
+   <h3>Danger Zone</h3>
+   <p class="muted">Delete all NOCTIX data stored in this browser. Export a backup first if you need it.</p>
+   <button class="btn danger" onclick="clearAll()">Delete All Data</button>
+  </div>
+ </section>
+
+ <div class="footer">NOCTIX AI • V3.0 WEB EDITION • POWERED BY NOCTIX</div>
 </main>
-
-<footer>NOCTIX AI · PERSONAL KNOWLEDGE SYSTEM · V1.0</footer>
+</div>
 
 <script>
-const get=(key)=>JSON.parse(localStorage.getItem("noctix_"+key)||"[]");
-const put=(key,data)=>localStorage.setItem("noctix_"+key,JSON.stringify(data));
+const KEY="noctix_v3_data";
+const emptyData={memories:[],notes:[],tasks:[],journal:[],codes:[]};
+let data=loadData();
 
-function show(id,btn){
-document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-if(btn)btn.classList.add("active");
-refresh();
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  return {...emptyData,...(saved||{})};
+ }catch(e){return structuredClone(emptyData)}
 }
-
-function saveMemory(){
-let title=mtitle.value.trim(),content=mcontent.value.trim();
-if(!title||!content)return alert("Enter title and information.");
-let data=get("memories");
-data.push({id:Date.now(),title,content});
-put("memories",data);
-mtitle.value="";mcontent.value="";
-refresh();
-alert("Memory saved!");
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ refresh();
 }
-
-function saveDocument(){
-let title=dtitle.value.trim(),content=dcontent.value.trim();
-if(!title||!content)return alert("Enter document details.");
-let data=get("documents");
-data.push({id:Date.now(),title,content});
-put("documents",data);
-dtitle.value="";dcontent.value="";
-refresh();
-alert("Document saved!");
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function date(){return new Date().toLocaleString()}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-
-function saveCode(){
-let title=codetitle.value.trim(),content=codecontent.value.trim();
-if(!title||!content)return alert("Enter project details.");
-let data=get("codes");
-data.push({id:Date.now(),title,content});
-put("codes",data);
-codetitle.value="";codecontent.value="";
-refresh();
-alert("Code saved!");
+function go(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ document.getElementById(page).classList.add("active");
+ const titles={home:"Dashboard",chat:"AI Chat",memory:"Personal Memory",notes:"Notes & Documents",tasks:"Tasks",journal:"Daily Journal",search:"Smart Search",code:"Code Studio",settings:"Settings & Backup"};
+ document.getElementById("pageTitle").textContent=titles[page]||"NOCTIX";
+ if(page==="search")searchData();
 }
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 
-function removeItem(type,id){
-if(!confirm("Delete this item?"))return;
-put(type,get(type).filter(x=>x.id!==id));
-refresh();
+function addMemory(){
+ const title=memTitle.value.trim(),content=memContent.value.trim();
+ if(!title||!content)return alert("Add a title and information first.");
+ data.memories.unshift({id:id(),title,content,category:memCategory.value,date:date()});
+ memTitle.value="";memContent.value="";save();
 }
-
-function renderList(id,type){
-document.getElementById(id).innerHTML=get(type).map(x=>
-`<div class="item"><button onclick="removeItem('${type}',${x.id})">Delete</button><b>${escapeHTML(x.title)}</b><p class="muted">${escapeHTML(x.content)}</p></div>`
-).join("")||'<p class="muted">Nothing saved yet.</p>';
+function addNote(){
+ const title=noteTitle.value.trim(),content=noteContent.value.trim();
+ if(!title||!content)return alert("Add a title and note first.");
+ data.notes.unshift({id:id(),title,content,date:date()});
+ noteTitle.value="";noteContent.value="";save();
 }
-
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addTask(){
+ const title=taskTitle.value.trim();
+ if(!title)return alert("Write a task first.");
+ data.tasks.unshift({id:id(),title,done:false,date:date()});
+ taskTitle.value="";save();
 }
-
-function searchData(){
-let q=searchInput.value.toLowerCase().trim();
-let all=[...get("memories"),...get("documents")];
-let found=all.filter(x=>(x.title+" "+x.content).toLowerCase().includes(q));
-searchResults.innerHTML=q?found.map(x=>`<div class="item"><b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.content)}</p></div>`).join("")||"No results found.": "";
+function addJournal(){
+ const content=journalContent.value.trim();
+ if(!content)return alert("Write something first.");
+ data.journal.unshift({id:id(),title:"Journal Entry",content,date:date()});
+ journalContent.value="";save();
 }
-
-function ask(){
-let q=question.value.trim();
-if(!q)return;
-addMessage("You: "+q);
-question.value="";
-let all=[...get("memories"),...get("documents")];
-let words=q.toLowerCase().split(/\W+/).filter(w=>w.length>2);
-let found=all.filter(x=>{
-let text=(x.title+" "+x.content).toLowerCase();
-return words.some(w=>text.includes(w));
-});
-let answer=found.length?found.map(x=>x.title+": "+x.content).join("\n\n"):"I couldn't find matching information in your saved memories. Please save it first.";
-addMessage("NOCTIX: "+answer);
+function addCode(){
+ const title=codeTitle.value.trim(),content=codeContent.value.trim();
+ if(!title||!content)return alert("Add a name and code first.");
+ data.codes.unshift({id:id(),title,content,lang:codeLang.value,date:date()});
+ codeTitle.value="";codeContent.value="";save();
 }
-
-function addMessage(text){
-let div=document.createElement("div");
-div.className="message";
-div.textContent=text;
-chatbox.appendChild(div);
-chatbox.scrollTop=chatbox.scrollHeight;
+function removeItem(type,itemId){
+ if(!confirm("Delete this item?"))return;
+ data[type]=data[type].filter(x=>x.id!==itemId);save();
 }
-
+function editItem(type,itemId){
+ const item=data[type].find(x=>x.id===itemId);
+ if(!item)return;
+ const title=prompt("Edit title:",item.title);
+ if(title===null)return;
+ const content=prompt("Edit content:",item.content||"");
+ if(content===null)return;
+ item.title=title.trim()||item.title;
+ if("content" in item)item.content=content;
+ save();
+}
+function renderList(type,elementId){
+ const el=document.getElementById(elementId);
+ const items=data[type];
+ if(!items.length){el.innerHTML='<div class="empty">Nothing saved yet.</div>';return}
+ el.innerHTML=items.map(x=>`
+ <div class="item">
+  <div class="item-top"><strong>${safe(x.title)}</strong><small>${safe(x.date)}</small></div>
+  <p>${safe(x.content||"")}</p>
+  ${x.category?`<small>Category: ${safe(x.category)}</small>`:""}
+  ${x.lang?`<small>Language: ${safe(x.lang)}</small>`:""}
+  <div class="actions">
+   <button class="btn secondary" onclick="editItem('${type}','${x.id}')">Edit</button>
+   <button class="btn danger" onclick="removeItem('${type}','${x.id}')">Delete</button>
+  </div>
+ </div>`).join("");
+}
+function renderTasks(){
+ const el=document.getElementById("taskList");
+ if(!data.tasks.length){el.innerHTML='<div class="empty">No tasks yet.</div>';return}
+ el.innerHTML=data.tasks.map(x=>`
+ <div class="item">
+  <div class="item-top">
+   <strong style="${x.done?'text-decoration:line-through;color:#777':''}">${safe(x.title)}</strong>
+   <small>${x.done?"Completed":"Pending"}</small>
+  </div>
+  <div class="actions">
+   <button class="btn secondary" onclick="toggleTask('${x.id}')">${x.done?"Undo":"Complete"}</button>
+   <button class="btn danger" onclick="removeItem('tasks','${x.id}')">Delete</button>
+  </div>
+ </div>`).join("");
+}
+function toggleTask(itemId){
+ const task=data.tasks.find(x=>x.id===itemId);
+ if(task)task.done=!task.done;save();
+}
 function refresh(){
-renderList("memoryList","memories");
-renderList("documentList","documents");
-renderList("codeList","codes");
-stats.textContent=get("memories").length+" memories · "+get("documents").length+" documents · "+get("codes").length+" code projects saved.";
+ document.getElementById("statMemory").textContent=data.memories.length;
+ document.getElementById("statNotes").textContent=data.notes.length;
+ document.getElementById("statTasks").textContent=data.tasks.length;
+ document.getElementById("statJournal").textContent=data.journal.length;
+ document.getElementById("statCode").textContent=data.codes.length;
+ document.getElementById("memoryCount").textContent=data.memories.length+" items";
+ renderList("memories","memoryList");
+ renderList("notes","noteList");
+ renderList("journal","journalList");
+ renderList("codes","codeList");
+ renderTasks();
 }
-
+function allSearchItems(){
+ return [
+  ...data.memories.map(x=>({...x,type:"Memory"})),
+  ...data.notes.map(x=>({...x,type:"Note"})),
+  ...data.tasks.map(x=>({...x,content:x.title,type:"Task"})),
+  ...data.journal.map(x=>({...x,type:"Journal"})),
+  ...data.codes.map(x=>({...x,type:"Code"}))
+ ];
+}
+function searchData(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const el=document.getElementById("searchResults");
+ if(!q){el.innerHTML='<div class="empty">Type something to search your saved data.</div>';return}
+ const results=allSearchItems().filter(x=>(x.title+" "+(x.content||"")+" "+(x.category||"")).toLowerCase().includes(q));
+ el.innerHTML=results.length?results.map(x=>`
+ <div class="item"><small>${safe(x.type)}</small><strong>${safe(x.title)}</strong><p>${safe(x.content||"")}</p></div>`).join(""):'<div class="empty">No matching information found.</div>';
+}
+function addMessage(text,type){
+ const box=document.getElementById("chatbox"),div=document.createElement("div");
+ div.className="msg "+type;div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+function ask(){
+ const input=document.getElementById("question"),q=input.value.trim();
+ if(!q)return;
+ addMessage(q,"user");input.value="";
+ const words=q.toLowerCase().split(/[^a-z0-9\u0980-\u09ff]+/).filter(w=>w.length>1);
+ const results=allSearchItems().map(x=>{
+  const hay=(x.title+" "+(x.content||"")+" "+(x.category||"")).toLowerCase();
+  const score=words.reduce((n,w)=>n+(hay.includes(w)?1:0),0);
+  return {...x,score};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
+ setTimeout(()=>{
+  if(results.length){
+   const answer=results.map((x,i)=>`${i+1}. [${x.type}] ${x.title}\n${x.content||""}`).join("\n\n");
+   addMessage("I found these matches in your saved data:\n\n"+answer+"\n\nNote: These are keyword matches, not AI-generated answers.","bot");
+  }else{
+   addMessage("I couldn't find a matching item in your saved memories or notes. Try different keywords or save the information in Personal Memory first.","bot");
+  }
+ },250);
+}
+function clearChat(){
+ document.getElementById("chatbox").innerHTML='<div class="msg bot">Chat cleared. What would you like to search?</div>';
+}
+function backup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="noctix-backup.json";a.click();URL.revokeObjectURL(url);
+}
+function restore(){
+ const file=document.getElementById("restoreFile").files[0];
+ if(!file)return alert("Choose a backup file first.");
+ if(!confirm("Restore this backup? Current saved data will be replaced."))return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const restored=JSON.parse(reader.result);
+   for(const k of Object.keys(emptyData)){
+    if(!Array.isArray(restored[k]))throw new Error("Invalid backup");
+   }
+   data=restored;save();alert("Backup restored successfully.");
+  }catch(e){alert("This backup file is not valid.");}
+ };
+ reader.readAsText(file);
+}
+function clearAll(){
+ if(!confirm("Delete ALL NOCTIX data in this browser? This cannot be undone."))return;
+ data=structuredClone(emptyData);save();clearChat();
+ alert("Local NOCTIX data cleared.");
+}
 refresh();
 </script>
 </body>
-</html> 
+</html>
